@@ -35,8 +35,16 @@ Téléchargements/Archives/archive.zip
 | Extensions | Dossier |
 |---|---|
 | jpg, jpeg, png, webp | Images |
-| pdf, docx | Documents |
-| zip, tar, gz, rar | Archives |
+| txt, docx | Documents |
+| pdf | PDFs |
+| pptx, xlsx | Presentations |
+| zip, tar, gz, rar, crdownload, deb, 7z, tgz | Archives |
+| md, markdown | Markdown |
+| appImage, sh, run, exe | Apps |
+| iso, img, vdi, dmg, vmdk, vhdx, vhd | OS |
+| html, css, js, php, json, xml | Web |
+| py, ipynb | Python |
+| patch, diff | Patch |
 | (tout le reste) | Autres |
 
 Les extensions sont reconnues indépendamment de la casse (`.JPG` et `.jpg` sont traités pareil). Modifiable directement dans le tableau associatif `extensions` en tête de script.
