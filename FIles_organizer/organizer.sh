@@ -44,11 +44,19 @@ declare -A extensions=(
     # PowerPoint Presentations
     [pptx]="Presentations" [xlsx]="Presentations"
     # Archives
-    [zip]="Archives" [rar]="Archives" [tar]="Archives" [gz]="Archives" [crdownload]="Archives" [deb]="Archives" [7z]="Archives"
+    [zip]="Archives" [rar]="Archives" [tar]="Archives" [gz]="Archives" [crdownload]="Archives" [deb]="Archives" [7z]="Archives" [tgz]="Archives"
     # Marckdown
     [md]="Markdown" [markdown]="Markdown"
     # Apps
     [appImage]="Apps" [sh]="Apps" [run]="Apps" [exe]="Apps"
+    # Systems
+    [iso]="OS" [img]="OS" [dmg]="OS" [vmdk]="OS" [vdi]="OS" [vhdx]="OS" [vhd]="OS"
+    # Web
+    [html]="Web" [css]="Web" [js]="Web" [php]="Web" [json]="Web" [xml]="Web"
+    # Python
+    [py]="Python" [ipynb]="Python"
+    # Patch
+    [patch]="Patch" [diff]="Patch"
 )
 
 # Repartition par fichier
