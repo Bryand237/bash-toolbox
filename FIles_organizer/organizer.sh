@@ -38,7 +38,7 @@ declare -A extensions=(
     # Images
     [jpg]="Images" [jpeg]="Images" [png]="Images" [webp]="Images" 
     # Documents
-    [pdf]="Documents" [docx]="Documents" [txt]="Documents"
+    [pdf]="Documents" [docx]="Documents" [txt]="Documents" [pptx]="Documents" [xlsx]="Documents"
     # Archives
     [zip]="Archives" [rar]="Archives" [tar]="Archives" [gz]="Archives"
 )
