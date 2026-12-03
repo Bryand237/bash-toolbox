@@ -37,10 +37,16 @@ mapfile -d '' -t files < <(
 declare -A extensions=(
     # Images
     [jpg]="Images" [jpeg]="Images" [png]="Images" [webp]="Images" 
-    # Documents
-    [pdf]="Documents" [docx]="Documents" [txt]="Documents" [pptx]="Documents" [xlsx]="Documents"
+    # PDFs
+    [pdf]="Documents"
+    # Word Documents
+    [docx]="Documents" [txt]="Documents"
+    # PowerPoint Presentations
+    [pptx]="Documents" [xlsx]="Documents"
     # Archives
     [zip]="Archives" [rar]="Archives" [tar]="Archives" [gz]="Archives"
+    # Marckdown
+    [md]="Markdown" [markdown]="Markdown"
 )
 
 # Repartition par fichier
