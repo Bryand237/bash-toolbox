@@ -8,6 +8,8 @@ Sauvegarde un dossier dans une archive compressée horodatée, et ne conserve qu
 ./backup.sh <dossier_source> <dossier_destination> <nombre_a_garder>
 ```
 
+`nombre_a_garder` doit être un entier supérieur ou égal à zéro.
+
 ### Exemple
 
 ```bash

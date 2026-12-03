@@ -20,11 +20,21 @@ source ~/.bashrc
 
 ## Utilisation
 
+Le formulaire interactif fourni est la fonction `newproject`, accessible après avoir sourcé `bashrc-functions.sh` :
+
 ```bash
 newproject C calculatrice        # crée le projet et déplace le shell dedans
 newproject c++ moteur_jeu        # alias c++ / cxx reconnus
 newproject python api_client
 ```
+
+Vous pouvez aussi appeler directement le générateur :
+
+```bash
+./setup.sh python mon_projet
+```
+
+Cette forme affiche le chemin absolu du projet créé, sans se déplacer dans le dossier courant.
 
 ## Pourquoi deux couches (`setup.sh` et `newproject`) ?
 

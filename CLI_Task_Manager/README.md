@@ -62,4 +62,4 @@ Puis utilisez `tasks add "Une tâche"`, `tasks list`, `tasks done 0` ou `tasks r
 
 ## Prérequis
 
-Bash 4+ et `sed` (GNU `sed` recommandé).
+Bash 4+ ainsi que les outils courants `awk`, `mktemp` et `mv`.

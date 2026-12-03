@@ -13,7 +13,7 @@ source="$1"
 destination="$2"
 amount="$3"
 [[ "$amount" =~ ^[0-9]+$ ]] || {
-    echo "Erreur : le nombre d'archives doit être un entier positif." >&2
+    echo "Erreur : le nombre d'archives doit être un entier naturel." >&2
     usage
 }
 (( amount >= 0 )) || usage

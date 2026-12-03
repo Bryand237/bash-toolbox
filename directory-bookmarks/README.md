@@ -10,7 +10,7 @@ Un script lancé normalement (`./script.sh`) tourne dans un sous-processus : un 
 
 ```bash
 git clone <url-du-depot>
-echo 'source /chemin/vers/bash_navigation.sh' >> ~/.bashrc
+echo 'source /chemin/vers/bash-toolbox/directory-bookmarks/bash_navigation.sh' >> ~/.bashrc
 source ~/.bashrc
 ```
 

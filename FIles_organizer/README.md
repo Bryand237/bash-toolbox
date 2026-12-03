@@ -5,7 +5,7 @@ Range automatiquement les fichiers d'un dossier fourre-tout (typiquement `~/Tél
 ## Utilisation
 
 ```bash
-./organize.sh <dossier> [--dry-run]
+./organizer.sh <dossier> [--dry-run]
 ```
 
 - `--dry-run` : simule le rangement sans rien déplacer, pour prévisualiser le résultat.
@@ -13,8 +13,8 @@ Range automatiquement les fichiers d'un dossier fourre-tout (typiquement `~/Tél
 ### Exemple
 
 ```bash
-./organize.sh ~/Téléchargements --dry-run   # prévisualisation
-./organize.sh ~/Téléchargements             # application réelle
+./organizer.sh ~/Téléchargements --dry-run   # prévisualisation
+./organizer.sh ~/Téléchargements             # application réelle
 ```
 
 Avant :
