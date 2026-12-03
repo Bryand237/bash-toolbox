@@ -8,14 +8,18 @@ usage() {
 }
 
 # Récupération et validation des arguments ou affichage de l'usage
-[ $# -eq 3 ] || usage
+[ "$#" -eq 3 ] || usage
 source="$1"
 destination="$2"
 amount="$3"
+[[ "$amount" =~ ^[0-9]+$ ]] || {
+    echo "Erreur : le nombre d'archives doit être un entier positif." >&2
+    usage
+}
+(( amount >= 0 )) || usage
 
 # Vérification de l'existance de la source
-if [ ! -e "$source" ]
-then
+if [ ! -d "$source" ]; then
     echo "Error : The repertory to archive '$source' doen't exist." >&2
     usage
 fi
