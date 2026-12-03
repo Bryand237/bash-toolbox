@@ -16,6 +16,10 @@ usage() {
 [ $# -eq 2 ] || usage
 lang_input="$1"
 project_name="$2"
+if [[ ! "$project_name" =~ ^[A-Za-z][A-Za-z0-9_-]*$ ]]; then
+    echo "Erreur : le nom du projet doit commencer par une lettre et contenir uniquement des lettres, chiffres, tirets ou underscores." >&2
+    exit 1
+fi
 
 # Normalisation : majuscule -> minuscules, alias => nom canonique
 lang="$(echo "$lang_input" | tr '[:upper:]' '[:lower:]')"
@@ -38,6 +42,7 @@ fi
 mkdir -p "$project_dir"
 
 # Charge le module du langage : il doit definir create_project()
+# shellcheck source=/dev/null
 source "$module"
 if ! declare -f create_project > /dev/null; then
     echo "Erreur interne : le module '$lang' ne définit pas create_project()." >&2

@@ -1,6 +1,9 @@
+#!/bin/bash
+
 create_project() {
     local dir="$1"
     local name="$2"
+    local header_name="${name//[-]/_}"
     local guard
     guard="$(printf '%s' "$name" | tr '[:lower:]' '[:upper:]' | tr -c '[:alnum:]' '_')_HPP"
 
@@ -8,7 +11,7 @@ create_project() {
 
     cat > "$dir/src/main.cpp" << EOF
 #include <iostream>
-#include "$name.hpp"
+#include "$header_name.hpp"
 
 int main(void) {
     std::cout << "Hello, $name!" << std::endl;
@@ -16,7 +19,7 @@ int main(void) {
 }
 EOF
 
-    cat > "$dir/include/$name.hpp" << EOF
+    cat > "$dir/include/$header_name.hpp" << EOF
 #ifndef $guard
 #define $guard
 

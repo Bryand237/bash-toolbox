@@ -1,13 +1,16 @@
+#!/bin/bash
+
 create_project() {
     local dir="$1"
     local name="$2"
+    local package_name="${name//[-]/_}"
 
-    mkdir -p "$dir"/{"src/$name", tests}
+    mkdir -p "$dir/src/$package_name" "$dir/tests"
 
-    cat > "$dir/src/$name/__init__.py" << 'EOF'
+    cat > "$dir/src/$package_name/__init__.py" << 'EOF'
 EOF
 
-    cat > "$dir/src/$name/main.py" << EOF
+    cat > "$dir/src/$package_name/main.py" << EOF
 def main():
     print("Hello, $name!")
 
@@ -16,7 +19,7 @@ if __name__ == "__main__":
 EOF
 
     cat > "$dir/tests/test_main.py" << EOF
-from $name.main import main
+from $package_name.main import main
 
 def test_main(capsys):
     main()

@@ -1,6 +1,9 @@
+#!/bin/bash
+
 create_project() {
     local dir="$1"
     local name="$2"
+    local header_name="${name//[-]/_}"
     local guard
     guard="$(printf '%s' "$name" | tr '[:lower:]' '[:upper:]' | tr -c '[:alnum:]' '_')_H"
 
@@ -8,7 +11,7 @@ create_project() {
 
     cat > "$dir/src/main.c" << EOF
 #include <stdio.h>
-#include "$name.h"
+#include "$header_name.h"
 
 int main(void) {
     printf("Hello, $name!\n");
@@ -16,7 +19,7 @@ int main(void) {
 }
 EOF
 
-    cat > "$dir/include/$name.h" << EOF
+    cat > "$dir/include/$header_name.h" << EOF
 #ifndef $guard
 #define $guard
 
