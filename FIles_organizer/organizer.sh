@@ -38,15 +38,17 @@ declare -A extensions=(
     # Images
     [jpg]="Images" [jpeg]="Images" [png]="Images" [webp]="Images" 
     # PDFs
-    [pdf]="Documents"
+    [pdf]="PDFs"
     # Word Documents
     [docx]="Documents" [txt]="Documents"
     # PowerPoint Presentations
-    [pptx]="Documents" [xlsx]="Documents"
+    [pptx]="Presentations" [xlsx]="Presentations"
     # Archives
     [zip]="Archives" [rar]="Archives" [tar]="Archives" [gz]="Archives"
     # Marckdown
     [md]="Markdown" [markdown]="Markdown"
+    # Apps
+    [appImage]="Apps" [sh]="Apps" [run]="Apps" [exe]="Apps"
 )
 
 # Repartition par fichier
