@@ -44,7 +44,7 @@ declare -A extensions=(
     # PowerPoint Presentations
     [pptx]="Presentations" [xlsx]="Presentations"
     # Archives
-    [zip]="Archives" [rar]="Archives" [tar]="Archives" [gz]="Archives"
+    [zip]="Archives" [rar]="Archives" [tar]="Archives" [gz]="Archives" [crdownload]="Archives" [deb]="Archives" [7z]="Archives"
     # Marckdown
     [md]="Markdown" [markdown]="Markdown"
     # Apps
