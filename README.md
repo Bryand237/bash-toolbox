@@ -6,6 +6,7 @@ Collection de scripts bash construits pour automatiser des tâches quotidiennes 
 
 | Projet | Description |
 |---|---|
+| [CLI Task Manager](./CLI_Task_Manager) | Gestionnaire de tâches en ligne de commande |
 | [directory-bookmarks](./directory-bookmarks) | Marque-pages de répertoires pour naviguer instantanément |
 | [project-setup](./project-setup) | Génère la structure de base d'un nouveau projet selon le langage |
 | [backup-rotate](./Backup-rotate) | Sauvegarde avec rotation automatique des archives |
