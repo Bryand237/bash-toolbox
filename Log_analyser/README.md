@@ -1,50 +1,43 @@
-# 🧹 file-organizer
+# 📊 Log Analyser
 
-Range automatiquement les fichiers d'un dossier fourre-tout (typiquement `~/Téléchargements`) dans des sous-dossiers par catégorie, d'après leur extension.
+Produit un rapport concis à partir d'un fichier de log SSH. Le script compte les lignes contenant « failed password » et recherche les adresses IPv4 les plus fréquemment associées à ces échecs.
 
 ## Utilisation
 
 ```bash
-./organize.sh <dossier> [--dry-run]
+./log_analyser.sh <fichier_de_log>
 ```
 
-- `--dry-run` : simule le rangement sans rien déplacer, pour prévisualiser le résultat.
+Le fichier doit exister, être lisible et être passé comme unique argument.
 
-### Exemple
+## Exemple
 
-```bash
-./organize.sh ~/Téléchargements --dry-run   # prévisualisation
-./organize.sh ~/Téléchargements             # application réelle
+```text
+$ ./log_analyser.sh auth.log
+=== Rapport pour auth.log ===
+Tentatives échouées : 2
+Top 3 IP en échec :
+1) 192.168.1.10 (2 tentatives)
 ```
 
-Avant :
-```
-Téléchargements/rapport.pdf
-Téléchargements/photo.jpg
-Téléchargements/archive.zip
-```
-Après :
-```
-Téléchargements/Documents/rapport.pdf
-Téléchargements/Images/photo.jpg
-Téléchargements/Archives/archive.zip
+Le rapport affiche :
+
+- le nombre total de lignes correspondant à « failed password », indépendamment de la casse ;
+- jusqu'à trois adresses IPv4 uniques ;
+- le nombre d'occurrences pour chaque adresse ;
+- les adresses triées de la plus fréquente à la moins fréquente.
+
+## Format attendu
+
+Le script convient notamment à un fichier de type `/var/log/auth.log` :
+
+```text
+Failed password for invalid user admin from 192.168.1.10 port 22 ssh2
+Failed password for root from 192.168.1.10 port 22 ssh2
 ```
 
-## Catégories par défaut
-
-| Extensions | Dossier |
-|---|---|
-| jpg, jpeg, png, webp | Images |
-| pdf, docx | Documents |
-| zip, tar, gz, rar | Archives |
-| (tout le reste) | Autres |
-
-Les extensions sont reconnues indépendamment de la casse (`.JPG` et `.jpg` sont traités pareil). Modifiable directement dans le tableau associatif `extensions` en tête de script.
+Toute autre ligne contenant « failed password » est également comptée. Pour le classement, les adresses IPv4 sont extraites comme des champs indépendants de la ligne.
 
 ## Prérequis
 
-Bash 4+ (tableaux associatifs).
-
-## Limites connues
-
-Les fichiers cachés (commençant par un point) ne sont pas exclus explicitement : un fichier comme `.bashrc` sera classé dans "Autres" plutôt qu'ignoré.
+Bash, `awk`, `sort`, `uniq` et `head`. Aucun fichier temporaire n'est créé.
