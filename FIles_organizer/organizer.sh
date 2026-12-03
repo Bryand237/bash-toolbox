@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Fonction d'usage
 usage() {
-    echo "Usage: "$(basename $0)" <chemin_du_dossier> [--dry-run]"
+    echo "Usage: $(basename "$0") <chemin_du_dossier> [--dry-run]" >&2
     exit 1
 }
 
@@ -27,6 +27,8 @@ done
 
 [ "${#position[@]}" -eq 1 ] || usage
 folder="${position[0]}"
+[ -d "$folder" ] || { echo "Erreur : dossier introuvable : $folder" >&2; exit 1; }
+folder="$(cd "$folder" && pwd -P)"
 
 # Récupération des fichiers dans le tableau files[]
 mapfile -d '' -t files < <(
@@ -73,7 +75,7 @@ for f in "${files[@]}"; do
 
     # Gestion de la simulation ou de l'application des modifications
     if $simulation; then
-        echo "$folder/$dest/$filename" >&2
+        printf '%s -> %s\n' "$f" "$folder/$dest/$filename"
     else
         mkdir -p "$folder/$dest"
         mv -t "$folder/$dest" "$f"
